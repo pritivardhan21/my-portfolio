@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pritivardhan Mahesh Chothe - Portfolio</title>
+    <meta name="description" content="Portfolio of Pritivardhan Mahesh Chothe - Cybersecurity & Software Engineering">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div class="hero-section">
+        <h1 class="hero-title">Pritivardhan Mahesh Chothe</h1>
+        <a href="assets/Pritivardhan_Chothe_Resume.pdf" download class="resume-btn hero-resume-btn">Download Resume</a>
+        <div class="scroll-indicator" id="scroll-indicator">
+            <p>SCROLL TO EXPLORE</p>
+            <div class="arrow"></div>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <section class="portfolio-section" id="about">
+            <div class="glass-card">
+                <h2>About Me</h2>
+                <div class="card-content">
+                    <p>I am pursuing a <strong>BTech in Computer Science & Engineering</strong> and am currently engaging in an <strong>FTIP research internship</strong> at National Formosa University in Taiwan.</p>
+                    <p>Passionate about global communication and diverse cultures, I am also advancing my language studies in <strong>German (A2)</strong> and <strong>Traditional Chinese</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="projects">
+            <div class="glass-card">
+                <h2>Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-item">
+                        <h3>NetDefender</h3>
+                        <p>Robust SDN architecture featuring a Ryu controller and Docker-based honeypots for advanced threat detection.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3>Stock Market Tracker</h3>
+                        <p>Real-time financial analytics dashboard pulling active market data via the Alpha Vantage API.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3>Restaurant Website</h3>
+                        <p>Full-stack, interactive web application developed with Java, Maven, and deployed on Tomcat.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3>AI-Driven Honeypot System</h3>
+                        <p>Real-time threat detection leveraging Python, Machine Learning models, and Kali Linux.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3>Tree-Level Change Detection</h3>
+                        <p>Environmental analysis project using Google Earth Engine, NDVI metrics, and Python.</p>
+                    </div>
+                    <div class="project-item">
+                        <h3>Kali Linux Learning App</h3>
+                        <p>Educational mobile application built with Flutter and Dart for exploring cybersecurity concepts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="certifications">
+            <div class="glass-card">
+                <h2>Certifications & Leadership</h2>
+                <ul class="cert-list">
+                    <li>
+                        <strong>Google Cybersecurity Professional</strong>
+                        <span>Comprehensive defense protocols and security foundations.</span>
+                    </li>
+                    <li>
+                        <strong>Cisco Junior Cybersecurity Analyst</strong>
+                        <span>Network security and vulnerability assessment.</span>
+                    </li>
+                    <li>
+                        <strong>Secretary at CryptX Cybersecurity Club</strong>
+                        <span>Organized a Cyberattack Awareness Workshop for 70+ students covering incident response and phishing.</span>
+                    </li>
+                    <li>
+                        <strong>Social Media Head at Oyster Kode Club</strong>
+                        <span>Managed digital presence, community engagement, and promotional campaigns.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="contact">
+            <div class="glass-card contact-card">
+                <h2>Let's Connect</h2>
+                <div class="contact-links">
+                    <a href="https://github.com/pritivardhan21" target="_blank" class="contact-btn">GitHub</a>
+                    <a href="mailto:pritivardhan.chothe456@gmail.com" class="contact-btn">Email</a>
+                    <a href="https://www.linkedin.com/in/pritivardhan-chothe-8b8822256/" target="_blank" class="contact-btn">LinkedIn</a>
+                    <a href="assets/Pritivardhan_Chothe_Resume.pdf" download class="contact-btn resume-btn">Download Resume</a>
+                </div>
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">Currently researching in Huwei, Taiwan &nbsp;&bull;&nbsp; Local Time: <strong id="taiwan-time">--:-- --</strong></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
