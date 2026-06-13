@@ -16,6 +16,13 @@ scene.fog = new THREE.FogExp2(0x030305, 0.04);
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.position.set(0, 2, 16);
 
+// Proxy object to allow ScrollTrigger and mouse move parallax to operate simultaneously without conflicts
+const cameraBase = {
+    y: 2,
+    z: 16
+};
+
+
 // Renderer
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -102,6 +109,10 @@ const fillLight = new THREE.DirectionalLight(0x1a2b4c, 1.5);
 fillLight.position.set(0, 0, 10);
 scene.add(fillLight);
 
+// Mouse coordinates normalized from -1 to 1 (starts at 0,0)
+let mouseX = 0;
+let mouseY = 0;
+
 /**
  * ANIMATION LOOP
  */
@@ -115,6 +126,15 @@ function animate() {
     particlesMesh.rotation.x = Math.sin(elapsedTime * 0.1) * 0.05;
     
     rimLight.intensity = 1.5 + Math.sin(elapsedTime * 2) * 0.5;
+    
+    // Smooth camera parallax using lerp
+    // Shift camera subtly around the sphere (e.g., max 2.0 units offset in x and y)
+    const targetCamX = mouseX * 2.0;
+    const targetCamY = cameraBase.y + mouseY * 2.0;
+    
+    camera.position.x += (targetCamX - camera.position.x) * 0.05;
+    camera.position.y += (targetCamY - camera.position.y) * 0.05;
+    camera.position.z = cameraBase.z;
     
     renderer.render(scene, camera);
 }
@@ -143,7 +163,7 @@ const tl = gsap.timeline({
 });
 
 tl.to(sphereGroup.rotation, { y: Math.PI * 2, x: Math.PI / 6, ease: "none" }, 0);
-tl.to(camera.position, { z: 9, y: 0, ease: "power2.inOut" }, 0);
+tl.to(cameraBase, { z: 9, y: 0, ease: "power2.inOut" }, 0);
 tl.to(spotLight, { intensity: 5, ease: "none" }, 0);
 
 // Fade out hero title and scroll indicator
@@ -220,3 +240,69 @@ function updateTaiwanTime() {
 // Update immediately and then every minute
 updateTaiwanTime();
 setInterval(updateTaiwanTime, 60000);
+
+/**
+ * MINIMALIST CUSTOM CURSOR & HOVER STATES
+ */
+const customCursor = document.getElementById('custom-cursor');
+const customCursorRing = customCursor ? customCursor.querySelector('.custom-cursor-ring') : null;
+
+if (customCursor) {
+    // GSAP quickSetters for high performance updates on mousemove
+    const setCursorX = gsap.quickSetter(customCursor, "x", "px");
+    const setCursorY = gsap.quickSetter(customCursor, "y", "px");
+    
+    let hasMoved = false;
+    
+    window.addEventListener('mousemove', (e) => {
+        // Show cursor on first mouse movement
+        if (!hasMoved) {
+            gsap.to(customCursor, { opacity: 1, duration: 0.2 });
+            hasMoved = true;
+        }
+        
+        // Update custom cursor position
+        setCursorX(e.clientX);
+        setCursorY(e.clientY);
+        
+        // Update normalized mouse coordinates for 3D parallax
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 - 1;
+    });
+    
+    // Hide custom cursor when mouse leaves the page viewport bounds
+    document.addEventListener('mouseleave', () => {
+        gsap.to(customCursor, { opacity: 0, duration: 0.2 });
+    });
+    
+    // Show custom cursor when mouse re-enters the page viewport bounds
+    document.addEventListener('mouseenter', () => {
+        if (hasMoved) {
+            gsap.to(customCursor, { opacity: 1, duration: 0.2 });
+        }
+    });
+    
+    // Animate a 20px translucent ring around the dot on hover
+    if (customCursorRing) {
+        const hoverTargets = document.querySelectorAll('.glass-card, .project-item, .resume-btn, .contact-btn');
+        hoverTargets.forEach((target) => {
+            target.addEventListener('mouseenter', () => {
+                gsap.to(customCursorRing, {
+                    scale: 1,
+                    opacity: 1,
+                    duration: 0.25,
+                    ease: "power2.out"
+                });
+            });
+            
+            target.addEventListener('mouseleave', () => {
+                gsap.to(customCursorRing, {
+                    scale: 0,
+                    opacity: 0,
+                    duration: 0.25,
+                    ease: "power2.out"
+                });
+            });
+        });
+    }
+}
